@@ -6,9 +6,8 @@ services:
     region: frankfurt
     rootDir: cms
     buildCommand: npm ci && npm run build
-    startCommand: npm run start
+    startCommand: npm run seed && npm run start
     healthCheckPath: /favicon.svg
-    initialDeployHook: npm run seed
     envVars:
       - key: NODE_VERSION
         value: '22'
