@@ -13,6 +13,8 @@ services:
         value: '22'
       - key: PAYLOAD_SECRET
         generateValue: true
+      - key: PAYLOAD_DB_PUSH
+        value: '1'
       - key: DATABASE_URI
         fromDatabase:
           name: rusvesna-donbass-db
