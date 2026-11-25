@@ -10,7 +10,8 @@ const en = (v: Loc) => (typeof v === 'string' ? '' : v?.en || '')
 type MediaDoc = { filename?: string | null; url?: string | null; sizes?: Record<string, { url?: string | null }> } | null | undefined
 const img = (m: MediaDoc | number | string) => {
   if (typeof m !== 'object' || !m) return ''
-  if (m.filename && /^p20(?:14|22)_\d+(?:-\d+)?\.jpg$/.test(m.filename)) return `/assets/posters/${m.filename}`
+  const filename = m.filename === 'p2014_1-1.jpg' ? 'p2014_1.jpg' : m.filename
+  if (filename && /^p20(?:14|22)_\d+(?:-\d+)?\.jpg$/.test(filename)) return `/assets/posters/${filename}`
   return m.sizes?.card?.url || m.url || ''
 }
 
