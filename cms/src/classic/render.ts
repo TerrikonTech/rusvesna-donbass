@@ -22,7 +22,7 @@ const L = {
   apply: ['Применить фильтры', 'Apply filters'], found: ['Найдено', 'Found'], nothing: ['Ничего не найдено', 'Nothing found'],
   region: ['Регион', 'Region'], type: ['Тип события', 'Event type'], period: ['Период', 'Period'], from: ['с', 'from'], to: ['по', 'to'],
   more: ['Загрузить ещё события', 'Load more events'], print: ['Печать / PDF', 'Print / PDF'], back: ['К списку событий', 'Back to events'],
-  version3d: ['Версия с 3D', '3D version'], events: ['событий', 'events'], open: ['Открыть', 'Open'], prev: ['Назад', 'Previous'], next: ['Вперёд', 'Next'],
+  events: ['событий', 'events'], open: ['Открыть', 'Open'], prev: ['Назад', 'Previous'], next: ['Вперёд', 'Next'],
 }
 const t = (k: keyof typeof L, l: Lang) => L[k][l === 'ru' ? 0 : 1]
 
@@ -263,7 +263,7 @@ ${isMap ? '<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist
 <footer class="ftr"><div class="ftr-in">
   <span class="mark"><img src="/assets/brand/logo-2014.png" alt="20:14" width="640" height="394"><span class="first"><small>${lang === 'ru' ? 'Первые' : 'First'}</small>${ICON.first}</span></span>
   <p class="copy">© 2026. ${t('site', lang)}.<br>${lang === 'ru' ? 'Все права защищены.' : 'All rights reserved.'}</p>
-  <nav aria-label="${lang === 'ru' ? 'Нижнее меню' : 'Footer menu'}"><a href="${U('/privacy', lang)}">${t('privacy', lang)}</a><a href="${U('/submit', lang)}">${t('submit', lang)}</a><a href="${lang === 'en' ? '/en' : '/'}" data-v3d>${t('version3d', lang)}</a></nav>
+  <nav aria-label="${lang === 'ru' ? 'Нижнее меню' : 'Footer menu'}"><a href="${U('/privacy', lang)}">${t('privacy', lang)}</a><a href="${U('/submit', lang)}">${t('submit', lang)}</a></nav>
   <div class="socials"><a href="https://t.me/mypervie_dnr" target="_blank" rel="noopener" aria-label="Telegram">${ICON.tg}</a></div>
 </div></footer>
 <script>window.__RVC__=${JSON.stringify({ lang, events: isMap ? data.events : undefined, stands: isMap ? data.stands.map((s) => ({ id: s.id, slug: s.slug, t: s.t, tEn: s.tEn, img: s.img })) : undefined }).replace(/</g, '\\u003c')}</script>
