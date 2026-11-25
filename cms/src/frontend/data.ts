@@ -7,9 +7,12 @@ type Loc = { ru?: string | null; en?: string | null } | string | null | undefine
 const ru = (v: Loc) => (typeof v === 'string' ? v : v?.ru || v?.en || '')
 const en = (v: Loc) => (typeof v === 'string' ? '' : v?.en || '')
 
-type MediaDoc = { url?: string | null; sizes?: Record<string, { url?: string | null }> } | null | undefined
-const img = (m: MediaDoc | number | string) =>
-  typeof m === 'object' && m ? m.sizes?.card?.url || m.url || '' : ''
+type MediaDoc = { filename?: string | null; url?: string | null; sizes?: Record<string, { url?: string | null }> } | null | undefined
+const img = (m: MediaDoc | number | string) => {
+  if (typeof m !== 'object' || !m) return ''
+  if (m.filename && /^p20(?:14|22)_\d+(?:-\d+)?\.jpg$/.test(m.filename)) return `/assets/posters/${m.filename}`
+  return m.sizes?.card?.url || m.url || ''
+}
 
 export type SiteStand = {
   id: string; slug: string; y: number; n: number; t: string; tEn: string; type: string; date: string
