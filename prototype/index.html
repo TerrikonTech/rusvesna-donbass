@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Русская весна Донбасса — цифровой архив «20:14»</title>
+<meta name="description" content="Цифровой архив событий Русской весны: хронология, первоисточники, свидетельства, карта событий и медиатека проекта «20:14».">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Русская весна Донбасса — архив «20:14»">
+<meta property="og:description" content="Хронология, первоисточники, свидетельства и интерактивная карта событий 2014–2022.">
+<meta property="og:image" content="assets/posters/p2014_1.jpg">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0a09'/%3E%3Ctext x='32' y='42' font-family='Arial Black' font-size='26' fill='%23e8e2d6' text-anchor='middle'%3E20%3C/text%3E%3Crect x='14' y='48' width='36' height='4' fill='%23d6262b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800;900&family=Big+Shoulders+Display:wght@300;700;900&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+} }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="ld-count"><span id="ld-h">00</span><i>:</i><span id="ld-m">00</span></div>
+  <div class="ld-bar"><b id="ld-bar"></b></div>
+  <div class="ld-cap">Загрузка архива</div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"><span></span></div>
+
+<header class="hdr">
+  <a href="/" class="logo" aria-label="На главную">
+    <span class="logo-num">20<em>:</em>14</span>
+    <span class="logo-cap" data-i18n="brand">Русская весна<br>Донбасса</span>
+  </a>
+  <nav class="nav" id="nav"></nav>
+  <div class="hdr-tools">
+    <button class="sbtn" id="sbtn" aria-label="Поиск по сайту"></button>
+    <button class="lang" id="lang" aria-label="Язык">RU / <b>EN</b></button>
+    <button class="burger" id="burger" aria-label="Меню"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<div id="search" class="search-ov" role="dialog" aria-modal="true" aria-label="Поиск" hidden>
+  <div class="search-in">
+    <form id="sform" role="search"><span class="mono" aria-hidden="true">⌕</span><input id="sq" type="search" autocomplete="off" aria-label="Поисковый запрос"><button type="button" id="sclose" aria-label="Закрыть поиск">×</button></form>
+    <div id="sres" class="sres"></div>
+  </div>
+</div>
+
+<div id="curtain" aria-hidden="true"><span class="c-num" id="c-num"></span><span class="c-title" id="c-title"></span></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

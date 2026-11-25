@@ -1,0 +1,8 @@
+﻿node_modules
+.next
+.env
+rv.db*
+uploads/
+*.log
+next-env.d.ts
+

@@ -1,0 +1,675 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://rusvesna-donbass.ru/</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/chronology</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/chronology"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/chronology"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/chronology</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/chronology"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/chronology"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/sources</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/sources"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/sources"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/sources</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/sources"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/sources"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/testimonies</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/testimonies"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/testimonies"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/testimonies</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/testimonies"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/testimonies"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/geography</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/geography"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/geography"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/geography</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/geography"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/geography"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/media</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/media"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/media"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/media</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/media"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/media"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/analytics</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/analytics"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/analytics"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/analytics</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/analytics"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/analytics"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/about</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/about"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/about</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/about"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/submit</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/submit"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/submit"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/submit</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/submit"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/submit"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/privacy</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/privacy"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/privacy</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/privacy"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-01-20-14</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-01-20-14"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-01-20-14"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-01-20-14</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-01-20-14"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-01-20-14"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-02-2014-god-russkogo-donbassa</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-02-2014-god-russkogo-donbassa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-02-2014-god-russkogo-donbassa"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-02-2014-god-russkogo-donbassa</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-02-2014-god-russkogo-donbassa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-02-2014-god-russkogo-donbassa"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-03-na-rubezhe-peremen</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-03-na-rubezhe-peremen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-03-na-rubezhe-peremen"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-03-na-rubezhe-peremen</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-03-na-rubezhe-peremen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-03-na-rubezhe-peremen"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-04-krymskaya-vesna</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-04-krymskaya-vesna"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-04-krymskaya-vesna"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-04-krymskaya-vesna</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-04-krymskaya-vesna"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-04-krymskaya-vesna"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-05-kharkovskaya-vesna-i-300-zaporozhtsev</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-05-kharkovskaya-vesna-i-300-zaporozhtsev"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-05-kharkovskaya-vesna-i-300-zaporozhtsev"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-05-kharkovskaya-vesna-i-300-zaporozhtsev</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-05-kharkovskaya-vesna-i-300-zaporozhtsev"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-05-kharkovskaya-vesna-i-300-zaporozhtsev"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-06-mariupolskaya-boynya-i-odesskaya-khatyn</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-06-mariupolskaya-boynya-i-odesskaya-khatyn"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-06-mariupolskaya-boynya-i-odesskaya-khatyn"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-06-mariupolskaya-boynya-i-odesskaya-khatyn</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-06-mariupolskaya-boynya-i-odesskaya-khatyn"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-06-mariupolskaya-boynya-i-odesskaya-khatyn"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-07-pervye-mitingi-v-donbasse</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-07-pervye-mitingi-v-donbasse"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-07-pervye-mitingi-v-donbasse"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-07-pervye-mitingi-v-donbasse</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-07-pervye-mitingi-v-donbasse"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-07-pervye-mitingi-v-donbasse"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-08-belyy-dom-tochka-otschyota</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-08-belyy-dom-tochka-otschyota"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-08-belyy-dom-tochka-otschyota"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-08-belyy-dom-tochka-otschyota</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-08-belyy-dom-tochka-otschyota"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-08-belyy-dom-tochka-otschyota"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-09-deklaratsiya-pravdy</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-09-deklaratsiya-pravdy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-09-deklaratsiya-pravdy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-09-deklaratsiya-pravdy</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-09-deklaratsiya-pravdy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-09-deklaratsiya-pravdy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-10-donbass-skazal-svoyo-slovo</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-10-donbass-skazal-svoyo-slovo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-10-donbass-skazal-svoyo-slovo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-10-donbass-skazal-svoyo-slovo</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-10-donbass-skazal-svoyo-slovo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-10-donbass-skazal-svoyo-slovo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-11-u-nikh-oni-budut-sidet-v</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-11-u-nikh-oni-budut-sidet-v"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-11-u-nikh-oni-budut-sidet-v"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-11-u-nikh-oni-budut-sidet-v</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-11-u-nikh-oni-budut-sidet-v"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-11-u-nikh-oni-budut-sidet-v"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-12-kreshchenie-ognyom</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-12-kreshchenie-ognyom"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-12-kreshchenie-ognyom"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-12-kreshchenie-ognyom</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-12-kreshchenie-ognyom"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-12-kreshchenie-ognyom"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-13-krov-i-muzhestvo</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-13-krov-i-muzhestvo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-13-krov-i-muzhestvo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-13-krov-i-muzhestvo</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-13-krov-i-muzhestvo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-13-krov-i-muzhestvo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-14-mir-na-bumage-voyna-na-dele</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-14-mir-na-bumage-voyna-na-dele"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-14-mir-na-bumage-voyna-na-dele"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-14-mir-na-bumage-voyna-na-dele</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-14-mir-na-bumage-voyna-na-dele"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-14-mir-na-bumage-voyna-na-dele"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-15-aleksandr-zakharchenko-plamya-chto-ne-pogaslo</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-15-aleksandr-zakharchenko-plamya-chto-ne-pogaslo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-15-aleksandr-zakharchenko-plamya-chto-ne-pogaslo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-15-aleksandr-zakharchenko-plamya-chto-ne-pogaslo</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-15-aleksandr-zakharchenko-plamya-chto-ne-pogaslo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-15-aleksandr-zakharchenko-plamya-chto-ne-pogaslo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2014-16-zhivi-svobodnym-postupay-po-sovesti</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-16-zhivi-svobodnym-postupay-po-sovesti"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-16-zhivi-svobodnym-postupay-po-sovesti"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2014-16-zhivi-svobodnym-postupay-po-sovesti</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2014-16-zhivi-svobodnym-postupay-po-sovesti"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2014-16-zhivi-svobodnym-postupay-po-sovesti"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-01-20-22</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-01-20-22"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-01-20-22"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-01-20-22</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-01-20-22"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-01-20-22"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-02-nato-ideologiya-voyny</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-02-nato-ideologiya-voyny"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-02-nato-ideologiya-voyny"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-02-nato-ideologiya-voyny</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-02-nato-ideologiya-voyny"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-02-nato-ideologiya-voyny"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-03-ne-my-nachali-etu-voynu-na</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-03-ne-my-nachali-etu-voynu-na"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-03-ne-my-nachali-etu-voynu-na"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-03-ne-my-nachali-etu-voynu-na</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-03-ne-my-nachali-etu-voynu-na"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-03-ne-my-nachali-etu-voynu-na"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-04-nachalo-osvobozhdeniya</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-04-nachalo-osvobozhdeniya"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-04-nachalo-osvobozhdeniya"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-04-nachalo-osvobozhdeniya</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-04-nachalo-osvobozhdeniya"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-04-nachalo-osvobozhdeniya"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-05-stambul-prodolzhenie-eskalatsii</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-05-stambul-prodolzhenie-eskalatsii"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-05-stambul-prodolzhenie-eskalatsii"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-05-stambul-prodolzhenie-eskalatsii</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-05-stambul-prodolzhenie-eskalatsii"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-05-stambul-prodolzhenie-eskalatsii"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-06-azovstal</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-06-azovstal"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-06-azovstal"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-06-azovstal</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-06-azovstal"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-06-azovstal"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-07-zhivoy-shchit-mariupolya</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-07-zhivoy-shchit-mariupolya"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-07-zhivoy-shchit-mariupolya"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-07-zhivoy-shchit-mariupolya</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-07-zhivoy-shchit-mariupolya"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-07-zhivoy-shchit-mariupolya"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-08-geroi-20-22</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-08-geroi-20-22"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-08-geroi-20-22"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-08-geroi-20-22</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-08-geroi-20-22"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-08-geroi-20-22"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-09-my-grazhdane-rossiyskoy-federatsii</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-09-my-grazhdane-rossiyskoy-federatsii"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-09-my-grazhdane-rossiyskoy-federatsii"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-09-my-grazhdane-rossiyskoy-federatsii</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-09-my-grazhdane-rossiyskoy-federatsii"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-09-my-grazhdane-rossiyskoy-federatsii"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-10-saur-mogila-pamyat-pokoleniy</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-10-saur-mogila-pamyat-pokoleniy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-10-saur-mogila-pamyat-pokoleniy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-10-saur-mogila-pamyat-pokoleniy</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-10-saur-mogila-pamyat-pokoleniy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-10-saur-mogila-pamyat-pokoleniy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-11-put-domoy</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-11-put-domoy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-11-put-domoy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-11-put-domoy</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-11-put-domoy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-11-put-domoy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-12-obrashchenie-k-rossii</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-12-obrashchenie-k-rossii"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-12-obrashchenie-k-rossii"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-12-obrashchenie-k-rossii</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-12-obrashchenie-k-rossii"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-12-obrashchenie-k-rossii"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-13-vozvrashchenie-v-rodnuyu-gavan</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-13-vozvrashchenie-v-rodnuyu-gavan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-13-vozvrashchenie-v-rodnuyu-gavan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-13-vozvrashchenie-v-rodnuyu-gavan</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-13-vozvrashchenie-v-rodnuyu-gavan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-13-vozvrashchenie-v-rodnuyu-gavan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-14-vodnaya-blokada-i-vosstanovlenie</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-14-vodnaya-blokada-i-vosstanovlenie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-14-vodnaya-blokada-i-vosstanovlenie"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-14-vodnaya-blokada-i-vosstanovlenie</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-14-vodnaya-blokada-i-vosstanovlenie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-14-vodnaya-blokada-i-vosstanovlenie"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-15-donbass-serdtse-rossii</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-15-donbass-serdtse-rossii"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-15-donbass-serdtse-rossii"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-15-donbass-serdtse-rossii</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-15-donbass-serdtse-rossii"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-15-donbass-serdtse-rossii"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/material/2022-16-argentina-i-dnr-nachalo-mezhdunarodnogo-sotrudnichestva</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-16-argentina-i-dnr-nachalo-mezhdunarodnogo-sotrudnichestva"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-16-argentina-i-dnr-nachalo-mezhdunarodnogo-sotrudnichestva"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rusvesna-donbass.ru/en/material/2022-16-argentina-i-dnr-nachalo-mezhdunarodnogo-sotrudnichestva</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://rusvesna-donbass.ru/material/2022-16-argentina-i-dnr-nachalo-mezhdunarodnogo-sotrudnichestva"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rusvesna-donbass.ru/en/material/2022-16-argentina-i-dnr-nachalo-mezhdunarodnogo-sotrudnichestva"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

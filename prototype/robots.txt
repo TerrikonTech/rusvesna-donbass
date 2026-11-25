@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /search
+Disallow: /en/search
+Disallow: /*?q=
+
+User-agent: Yandex
+Allow: /
+Disallow: /search
+Disallow: /en/search
+Clean-param: q /search
+
+Sitemap: https://rusvesna-donbass.ru/sitemap.xml
