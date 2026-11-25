@@ -23,7 +23,7 @@ const dirname = path.dirname(filename)
 // PostgreSQL на боевом сервере, SQLite-файл для локальной разработки
 const dbUri = process.env.DATABASE_URI || 'file:./rv.db'
 const db = dbUri.startsWith('postgres')
-  ? postgresAdapter({ pool: { connectionString: dbUri }, push: process.env.PAYLOAD_DB_PUSH === '1' })
+  ? postgresAdapter({ pool: { connectionString: dbUri } })
   : sqliteAdapter({ client: { url: dbUri } })
 
 export default buildConfig({

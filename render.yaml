@@ -6,15 +6,13 @@ services:
     region: frankfurt
     rootDir: cms
     buildCommand: npm ci && npm run build
-    startCommand: npm run seed && npm run start
+    startCommand: npx payload migrate && npm run seed && npm run start
     healthCheckPath: /favicon.svg
     envVars:
       - key: NODE_VERSION
         value: '22'
       - key: PAYLOAD_SECRET
         generateValue: true
-      - key: PAYLOAD_DB_PUSH
-        value: '1'
       - key: DATABASE_URI
         fromDatabase:
           name: rusvesna-donbass-db
