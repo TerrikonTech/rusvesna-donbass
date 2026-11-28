@@ -22,7 +22,7 @@ const L = {
   apply: ['Применить фильтры', 'Apply filters'], found: ['Найдено', 'Found'], nothing: ['Ничего не найдено', 'Nothing found'],
   region: ['Регион', 'Region'], type: ['Тип события', 'Event type'], period: ['Период', 'Period'], from: ['с', 'from'], to: ['по', 'to'],
   more: ['Загрузить ещё события', 'Load more events'], print: ['Печать / PDF', 'Print / PDF'], back: ['К списку событий', 'Back to events'],
-  events: ['событий', 'events'], open: ['Открыть', 'Open'], prev: ['Назад', 'Previous'], next: ['Вперёд', 'Next'],
+  version3d: ['Версия с 3D', '3D version'], events: ['событий', 'events'], open: ['Открыть', 'Open'], prev: ['Назад', 'Previous'], next: ['Вперёд', 'Next'],
 }
 const t = (k: keyof typeof L, l: Lang) => L[k][l === 'ru' ? 0 : 1]
 
@@ -212,6 +212,8 @@ export async function renderClassic(url: URL, origin: string): Promise<{ status:
   const isMap = key === 'geography'
   // крошки: обычно над содержимым, а на страницах с боковой панелью — внутри основной колонки (метка <!--crumbs-->)
   const crumbsHtml = crumbList.length ? `<nav class="crumbs" aria-label="${lang === 'ru' ? 'Хлебные крошки' : 'Breadcrumbs'}"><ol>${crumbList.map(([n, u], i) => `<li>${u && i < crumbList.length - 1 ? `<a href="${u}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}</li>`).join('')}</ol></nav>` : ''
+  // подписи для подвала: разделы те же, что в шапке
+  const ftrNav = (r: string) => { const n = NAV.find(([x]) => x === r); return n ? (lang === 'ru' ? n[1] : n[2]) : r }
 
   const html = `<!doctype html>
 <html lang="${lang}">
@@ -237,9 +239,10 @@ ${status === 404 || key === 'search' ? '<meta name="robots" content="noindex,fol
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@400;500;700&family=Caveat:wght@600&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 ${isMap ? '<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">' : ''}
 <link rel="stylesheet" href="/classic/classic.css">
+<link rel="stylesheet" href="/classic/design.css">
 </head>
 <body>
 <a class="skip" href="#main">${lang === 'ru' ? 'Перейти к содержанию' : 'Skip to content'}</a>
@@ -261,14 +264,41 @@ ${isMap ? '<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist
 </header>
 <main id="main">${body.includes('<!--crumbs-->') ? body.replace('<!--crumbs-->', crumbsHtml) : crumbsHtml + body}</main>
 <footer class="ftr"><div class="ftr-in">
-  <span class="mark"><img src="/assets/brand/logo-2014.png" alt="20:14" width="640" height="394"><span class="first"><small>${lang === 'ru' ? 'Первые' : 'First'}</small>${ICON.first}</span></span>
-  <p class="copy">© 2026. ${t('site', lang)}.<br>${lang === 'ru' ? 'Все права защищены.' : 'All rights reserved.'}</p>
-  <nav aria-label="${lang === 'ru' ? 'Нижнее меню' : 'Footer menu'}"><a href="${U('/privacy', lang)}">${t('privacy', lang)}</a><a href="${U('/submit', lang)}">${t('submit', lang)}</a></nav>
-  <div class="socials"><a href="https://t.me/mypervie_dnr" target="_blank" rel="noopener" aria-label="Telegram">${ICON.tg}</a></div>
+  <div class="ftr-brand">
+    <span class="mark"><img src="/assets/brand/logo-2014.png" alt="20:14" width="640" height="394"><span class="first"><small>${lang === 'ru' ? 'Первые' : 'First'}</small>${ICON.first}</span></span>
+    <p>${t('site', lang)}.<br>${lang === 'ru' ? 'Цифровой архив выставочного проекта «20:14» и его продолжения «20:22».' : 'Digital archive of the “20:14” exhibition project and its sequel “20:22”.'}</p>
+    <div class="socials"><a href="https://t.me/mypervie_dnr" target="_blank" rel="noopener" aria-label="Telegram">${ICON.tg}</a></div>
+    <b class="ftr-mark" aria-hidden="true">20:14</b>
+  </div>
+  <div class="ftr-cols">
+    <div><h4>${lang === 'ru' ? 'Архив' : 'Archive'}</h4>
+      <a href="${U('/chronology', lang)}">${ftrNav('chronology')}</a>
+      <a href="${U('/sources', lang)}">${ftrNav('sources')}</a>
+      <a href="${U('/testimonies', lang)}">${ftrNav('testimonies')}</a>
+      <a href="${U('/media', lang)}">${ftrNav('media')}</a>
+    </div>
+    <div><h4>${lang === 'ru' ? 'Проект' : 'Project'}</h4>
+      <a href="${U('/about', lang)}">${ftrNav('about')}</a>
+      <a href="${U('/geography', lang)}">${ftrNav('geography')}</a>
+      <a href="${U('/analytics', lang)}">${ftrNav('analytics')}</a>
+      <a href="${U('/privacy', lang)}">${t('privacy', lang)}</a>
+    </div>
+    <div><h4>${lang === 'ru' ? 'Связь' : 'Contact'}</h4>
+      <a href="${U('/submit', lang)}">${t('submit', lang)}</a>
+      <a href="https://t.me/mypervie_dnr" target="_blank" rel="noopener">Telegram</a>
+      <a href="${lang === 'en' ? '/en' : '/'}" data-v3d>${t('version3d', lang)}</a>
+    </div>
+  </div>
+  <div class="ftr-bot">
+    <span>© 2026. ${t('site', lang)}</span>
+    <span>${lang === 'ru' ? 'Региональное отделение «Движения первых» ДНР' : 'Regional Branch of the Movement of the First, DPR'}</span>
+    <a href="${U('/privacy', lang)}">${lang === 'ru' ? 'Все права защищены' : 'All rights reserved'}</a>
+  </div>
 </div></footer>
 <script>window.__RVC__=${JSON.stringify({ lang, events: isMap ? data.events : undefined, stands: isMap ? data.stands.map((s) => ({ id: s.id, slug: s.slug, t: s.t, tEn: s.tEn, img: s.img })) : undefined }).replace(/</g, '\\u003c')}</script>
 ${isMap ? '<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>' : ''}
 <script type="module" src="/classic/classic.js"></script>
+<script type="module" src="/classic/design.js"></script>
 </body>
 </html>`
   return { status, html }
@@ -295,7 +325,9 @@ function homePage(data: SiteData, l: Lang) {
   const latest = [...data.stands].sort((a, b) => b.date.localeCompare(a.date)).filter((s) => s.y !== 2022 || s.n !== 16).slice(0, 2)
   return `<section class="hero">
       <div class="slab" aria-hidden="true"></div>
+      <div class="hero-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="cap">${ru ? 'Архив · 2014—2022' : 'Archive · 2014—2022'}</span></div>
       <div class="hero-text">
+        <p class="eyebrow"><span>20:14</span> <i>/</i> <span>20:22</span>${ru ? ' — выставочный проект' : ' — exhibition project'}</p>
         <h1><span class="l1">${ru ? 'Русская весна' : 'Russian Spring'}</span><br><span class="red">${ru ? 'Донбасса' : 'of Donbass'}</span></h1>
         <p class="motto">${ru ? 'Люди. События. Выбор.' : 'People. Events. Choice.'}</p>
         <p class="desc">${ru ? 'Цифровой архив, посвящённый событиям, которые изменили ход истории. Документы, фотографии, видео и живые свидетельства — для тех, кто помнит, и для тех, кто хочет знать правду.' : 'A digital archive of the events that changed the course of history. Documents, photos, video and living testimonies — for those who remember and those who want to know the truth.'}</p>
@@ -308,14 +340,33 @@ function homePage(data: SiteData, l: Lang) {
         <p class="hand h2">${ru ? 'Своих<br>не бросаем' : 'We never leave<br>our own'}<span class="hand-line"></span></p>
       </div>
     </section>
+    <section class="two-projects" data-reveal>
+      <h2 class="sec-title">${ru ? 'Два проекта — одна история' : 'Two projects — one story'}</h2>
+      <div class="proj-grid">
+        <article class="proj p14">
+          <b class="num">20:14<small>${ru ? 'выставка · 2013—2014' : 'exhibition · 2013—2014'}</small></b>
+          <p>${ru ? 'Выставка о событиях 2013–2014 годов: Евромайдан, Крымская весна, референдум, оборона Донбасса. 16 стендов и архив документов, фотографий и свидетельств.' : 'An exhibition about the events of 2013–2014: Euromaidan, the Crimean Spring, the referendum, the defence of Donbass. 16 stands and an archive of documents, photos and testimonies.'}</p>
+          <a class="more" href="${U('/chronology', l)}?year=2014">${ru ? 'Смотреть 20:14 →' : 'View 20:14 →'}</a>
+        </article>
+        <article class="proj p22">
+          <b class="num">20:22<small>${ru ? 'продолжение · 2022' : 'sequel · 2022'}</small></b>
+          <p>${ru ? 'Продолжение проекта — о 2022 годе: признание республик, освобождение территорий, референдумы о вхождении в состав России и возвращение домой.' : 'The continuation of the project, about 2022: recognition of the republics, liberation of the territories, referendums on joining Russia and coming home.'}</p>
+          <a class="more" href="${U('/chronology', l)}?year=2022">${ru ? 'Смотреть 20:22 →' : 'View 20:22 →'}</a>
+        </article>
+      </div>
+    </section>
+    <div class="rv-marquee" aria-hidden="true"><div class="track">${(ru
+      ? ['20:14 — 20:22', 'Люди', 'События', 'Выбор', 'Крымская весна', 'Референдум', 'Саур-Могила', 'Воссоединение', 'Помнить', 'Изучать', 'Сохранять']
+      : ['20:14 — 20:22', 'People', 'Events', 'Choice', 'Crimean Spring', 'Referendum', 'Saur-Mogila', 'Reunification', 'Remember', 'Study', 'Preserve'])
+      .map((x) => `<span>${x}</span>`).join('').repeat(2)}</div></div>
     <div class="stats">
       ${STATS.map(([v, a, b]) => { const p = (typeof v === 'function' ? v(data) : v).split('|'); return [p[ru ? 0 : p.length - 1], a, b] }).map(([v, a, b]) => `<div class="stat"><b>${v}</b><span>${ru ? a : b}</span></div>`).join('')}
     </div>
-    <nav class="tiles-row" aria-label="${ru ? 'Разделы архива' : 'Archive sections'}">
+    <nav class="tiles-row" data-reveal aria-label="${ru ? 'Разделы архива' : 'Archive sections'}">
       ${tiles.map(([r, a, b, img]) => `<a class="tile${r === 'geography' ? ' map' : ''}" href="${U('/' + r, l)}" style="--img:url('/assets/classic/${img}.jpg')">${r === 'geography' ? `<span class="tile-map" aria-hidden="true">${miniMap(data, l, true)}</span>` : ''}<span>${ru ? a : b}</span><i aria-hidden="true"></i></a>`).join('')}
       <div class="years-rail">${['2014', '2015', '2016'].map((y) => `<a href="${U('/chronology', l)}?year=${y}">${y}</a>`).join('')}</div>
     </nav>
-    <div class="home-low">
+    <div class="home-low" data-reveal>
       <section class="mapblock">
         <div><h2 class="sec-title">${ru ? 'Интерактивная карта событий' : 'Interactive map of events'}</h2>
           <p>${ru ? 'Исследуйте ключевые события Русской весны на интерактивной карте и узнавайте больше о каждом населённом пункте.' : 'Explore the key events of the Russian Spring on the interactive map.'}</p>
@@ -325,9 +376,14 @@ function homePage(data: SiteData, l: Lang) {
       <section>
         <div class="news-head"><h2 class="sec-title">${ru ? 'Новые материалы' : 'New materials'}</h2><a class="more" href="${U('/chronology', l)}">${ru ? 'Все материалы →' : 'All materials →'}</a></div>
         <ul class="news">${latest.map((s) => `<li><a class="thumb photo" href="${U('/material/' + s.slug, l)}" style="--img:url('${standPhoto(s)}')" aria-hidden="true" tabindex="-1"></a><div><time datetime="${s.date}">${fmtNum(s.date)}</time><h3><a href="${U('/material/' + s.slug, l)}">${esc(T(s, l))}</a></h3><p>${esc(short((l === 'en' && s.textEn) || s.text, 90))}</p></div></li>`).join('')}</ul>
+        <div class="home-cta">
+          <b>${ru ? 'Есть что рассказать?' : 'Something to tell?'}</b>
+          <p>${ru ? 'Фотографии, документы, воспоминания — присылайте в архив. Публикуем после модерации, с указанием автора.' : 'Photos, documents, memories — send them to the archive. Published after moderation, with credit.'}</p>
+          <a class="btn red" href="${U('/submit', l)}">${t('submit', l)}</a>
+        </div>
       </section>
     </div>
-    <section class="about-strip"><div><h2 class="sec-title">${ru ? 'О проекте' : 'About the project'}</h2><p>${ru ? 'С 2024 года проект «20:14» Регионального отделения «Движения первых» ДНР сохраняет память о событиях 2014 года на Донбассе и людях, которые стали их участниками.' : 'Since 2024 the “20:14” project preserves the memory of the 2014 events in Donbass and the people who took part in them.'}</p></div><a class="more" href="${U('/about', l)}">${ru ? 'Узнать больше →' : 'Learn more →'}</a></section>`
+    <section class="about-strip" data-reveal><div><h2 class="sec-title">${ru ? 'О проекте' : 'About the project'}</h2><p>${ru ? 'С 2024 года проект «20:14» Регионального отделения «Движения первых» ДНР сохраняет память о событиях 2014 года на Донбассе и людях, которые стали их участниками.' : 'Since 2024 the “20:14” project preserves the memory of the 2014 events in Donbass and the people who took part in them.'}</p></div><a class="more" href="${U('/about', l)}">${ru ? 'Узнать больше →' : 'Learn more →'}</a></section>`
 }
 
 // ---------------------------------------------------------------- разделы
@@ -365,10 +421,14 @@ function chronologyPage(data: SiteData, l: Lang, q: Q) {
   const byId = new Map(data.stands.map((s) => [s.id, s]))
   // ряд лет как в макете: 2013–2022 (более поздние события доступны через фильтр периода)
   const years = Array.from({ length: 10 }, (_, i) => String(2013 + i))
+  const yN = (y: string) => data.events.filter((e) => e.date.startsWith(y)).length
   const filtered = Boolean(q.get('q') || q.get('region') || q.get('type') || q.get('from') || q.get('to'))
   const year = q.get('year') || (filtered ? '' : '2014')
   const list = data.events.filter((e) => (!year || e.date.startsWith(year)) && matchesEvent(e, byId.get(e.stand), q))
   const shown = Math.max(8, Number(q.get('show')) || 8)
+  const yIdx = years.indexOf(year)
+  const prevYear = yIdx > 0 ? years[yIdx - 1] : ''
+  const nextYear = yIdx >= 0 && yIdx < years.length - 1 ? years[yIdx + 1] : ''
   const qs = (patch: Record<string, string>) => { const n = new URLSearchParams(q); for (const [k, v] of Object.entries(patch)) v ? n.set(k, v) : n.delete(k); const s = n.toString(); return s ? '?' + s : '' }
   const regOpts = (sel: string) => `<option value="">${t('allRegions', l)}</option>${Object.keys(REGIONS).map((k) => `<option value="${k}"${sel === k ? ' selected' : ''}>${label(REGIONS, k, l)}</option>`).join('')}`
   const pics = eventPhotos(list.slice(0, shown))
@@ -377,23 +437,28 @@ function chronologyPage(data: SiteData, l: Lang, q: Q) {
     const [, m, d] = e.date.split('-')
     const href = s ? U('/material/' + s.slug, l) : `${U('/geography', l)}#e${e.id}`
     const desc = e.d || (s ? eventDesc(e, (l === 'en' && s.textEn) || s.text, 130) : e.place)
-    return `<li${i === 1 ? ' class="hl"' : ''}><a href="${href}"><span class="day">${d}<small>${MONTHS[l][+m - 1]}</small></span>
+    return `<li><a href="${href}"><span class="day">${d}<small>${MONTHS[l][+m - 1]}</small></span>
       <span class="thumb photo" style="--img:url('${pics[i]}')" aria-hidden="true"></span>
       <span><h3>${esc(ET(e, l))}</h3><p>${esc(desc)}</p></span><span class="go" aria-hidden="true"></span></a></li>`
   }
   return `<div class="layout-side">${sideNav('chronology', l)}<div class="main-col">${pageHero('chronology', l)}
     <div class="chrono-top">
-      <nav class="year-tabs" aria-label="${ru ? 'Годы' : 'Years'}">${years.map((y) => `<a href="${U('/chronology', l)}${qs({ year: y, show: '' })}"${y === year ? ' aria-current="true"' : ''}>${y}</a>`).join('')}</nav>
+      <nav class="year-tabs" aria-label="${ru ? 'Годы' : 'Years'}">${years.map((y) => `<a href="${U('/chronology', l)}${qs({ year: y, show: '' })}"${y === year ? ' aria-current="true"' : ''}>${y}<em>${yN(y)} ${t('events', l)}</em></a>`).join('')}</nav>
       <form class="reg-pick" action="${U('/chronology', l)}" method="get">${year ? `<input type="hidden" name="year" value="${year}">` : ''}${ICON.pin}<label for="treg" class="sr">${t('region', l)}</label><select id="treg" name="region" data-autosubmit>${regOpts(q.get('region') || '')}</select><noscript><button type="submit">OK</button></noscript></form>
     </div>
     <div class="chrono-grid">
       <section aria-live="polite">${list.length ? `<ol class="tl">${list.slice(0, shown).map(item).join('')}</ol>` : `<p class="empty">${t('nothing', l)}</p>`}
-        ${list.length > shown ? `<p class="loadmore"><a class="btn noarrow" href="${U('/chronology', l)}${qs({ show: String(shown + 8) })}">${t('more', l)} ${ICON.reload}</a></p>` : ''}</section>
+        ${list.length > shown ? `<p class="loadmore"><a class="btn noarrow" data-more data-list=".tl" href="${U('/chronology', l)}${qs({ show: String(shown + 8) })}">${t('more', l)} ${ICON.reload}</a></p><p class="infinite-hint" aria-hidden="true">${ru ? 'Материалы подгружаются сами' : 'More items load automatically'}</p>` : ''}
+        <nav class="chrono-bottom" aria-label="${ru ? 'Переход к другому году' : 'Jump to a year'}">
+          ${prevYear ? `<a class="btn noarrow" href="${U('/chronology', l)}${qs({ year: prevYear, show: '' })}">← ${prevYear}</a>` : '<span></span>'}
+          <span class="cur">${year || (ru ? 'Все годы' : 'All years')}</span>
+          ${nextYear ? `<a class="btn" href="${U('/chronology', l)}${qs({ year: nextYear, show: '' })}">${ru ? 'К ' + nextYear + ' году' : 'To ' + nextYear} →</a>` : '<span></span>'}
+        </nav></section>
       <aside class="filt">
         <form action="${U('/chronology', l)}" method="get">
           <h2>${ru ? 'Поиск событий' : 'Search events'}</h2>
           <div class="qbox"><label for="cq" class="sr">${t('search', l)}</label><input id="cq" type="search" name="q" value="${esc(q.get('q') || '')}" placeholder="${t('searchPh', l)}"><button type="submit" aria-label="${t('search', l)}">${ICON.search}</button></div>
-          <h2 style="margin-top:22px">${ru ? 'Фильтры' : 'Filters'}</h2>
+          <div class="filt-head"><h2 style="margin:0">${ru ? 'Фильтры' : 'Filters'}</h2>${filtered || year ? `<a class="reset" href="${U('/chronology', l)}">${ru ? 'Сбросить' : 'Reset'} ×</a>` : ''}</div>
           <label for="creg">${t('region', l)}</label><select id="creg" name="region">${regOpts(q.get('region') || '')}</select>
           <label for="ctype">${t('type', l)}</label><select id="ctype" name="type"><option value="">${t('allTypes', l)}</option>${Object.keys(TYPES).map((k) => `<option value="${k}"${q.get('type') === k ? ' selected' : ''}>${label(TYPES, k, l)}</option>`).join('')}</select>
           <label>${t('period', l)}</label><div class="two"><span class="dt"><i>${t('from', l)}</i><input type="date" name="from" aria-label="${t('from', l)}" value="${esc(q.get('from') || (year ? year + '-01-01' : ''))}"></span><span class="dt"><i>${t('to', l)}</i><input type="date" name="to" aria-label="${t('to', l)}" value="${esc(q.get('to') || (year ? year + '-12-31' : ''))}"></span></div>
@@ -412,7 +477,8 @@ function catFilters(key: string, data: SiteData, l: Lang, q: Q, withType: boolea
     ${withType ? `<div class="field"><label for="ft">${t('type', l)}</label><select id="ft" name="type"><option value="">${t('allTypes', l)}</option>${Object.keys(TYPES).map((k) => `<option value="${k}"${sel('type', k)}>${label(TYPES, k, l)}</option>`).join('')}</select></div>` : ''}
     <div class="field"><label for="fr">${t('region', l)}</label><select id="fr" name="region"><option value="">${t('allRegions', l)}</option>${Object.keys(REGIONS).map((k) => `<option value="${k}"${sel('region', k)}>${label(REGIONS, k, l)}</option>`).join('')}</select></div>
     <div class="field"><label for="fy">${l === 'ru' ? 'Год' : 'Year'}</label><select id="fy" name="year"><option value="">${t('allYears', l)}</option>${years.map((y) => `<option${sel('year', y)}>${y}</option>`).join('')}</select></div>
-    <button class="btn red noarrow" type="submit">${t('apply', l)}</button></form>`
+    <button class="btn red noarrow" type="submit">${t('apply', l)}</button></form>
+    ${['q', 'type', 'region', 'year'].some((k) => q.get(k)) ? `<p class="reset-row"><a class="reset" href="${U('/' + key, l)}">${l === 'ru' ? 'Сбросить фильтры' : 'Reset filters'} ×</a><span>${l === 'ru' ? 'сброс отдельных фильтров — выберите «Все»' : 'to reset one filter, choose “All”'}</span></p>` : ''}`
 }
 function filterStands(list: SiteStand[], q: Q) {
   const s = (q.get('q') || '').trim().toLowerCase()
@@ -434,12 +500,15 @@ function sectionPage(key: string, data: SiteData, l: Lang, q: Q): string {
   switch (key) {
     case 'sources': case 'analytics':
       return wrap(catFilters(key, data, l, q, false) + cards(filterStands(data.stands.filter((s) => s.type === SECTION_TYPE[key]), q), key, l, q))
-    case 'testimonies':
-      return wrap((data.testimonies.length ? `<ul class="quotes">${data.testimonies.map((x) => `<li class="quote-box"><p>${esc((l === 'en' && x.qEn) || x.q)}</p><p class="more" style="margin-top:10px">${esc(x.who)}${x.where ? ', ' + esc(x.where) : ''} · <a href="${U('/material/' + x.slug, l)}">${t('open', l)}</a></p></li>`).join('')}</ul>` : `<p class="empty">${ru ? 'Свидетельства появятся после модерации присланных материалов.' : 'Testimonies will appear after moderation.'} <a class="more" href="${U('/submit', l)}">${t('submit', l)} →</a></p>`) +
-        catFilters(key, data, l, q, false) + cards(filterStands(data.stands.filter((s) => s.type === 'witness'), q), key, l, q))
+    case 'testimonies': {
+      const witnesses = filterStands(data.stands.filter((s) => s.type === 'witness'), q)
+      const quotes = data.testimonies.length ? `<ul class="quotes">${data.testimonies.map((x) => `<li class="quote-box"><time class="year" datetime="${esc(x.date)}">${esc(x.date.slice(0, 4))}</time><p>${esc((l === 'en' && x.qEn) || x.q)}</p><p class="more" style="margin-top:10px">${esc(x.who)}${x.where ? ', ' + esc(x.where) : ''} · <a href="${U('/material/' + x.slug, l)}">${t('open', l)}</a></p></li>`).join('')}</ul>` : ''
+      const empty = !quotes && !witnesses.length ? `<p class="empty">${ru ? 'Свидетельства появятся после модерации присланных материалов.' : 'Testimonies will appear after moderation.'} <a class="more" href="${U('/submit', l)}">${t('submit', l)} →</a></p>` : ''
+      return wrap(quotes + empty + catFilters(key, data, l, q, false) + cards(witnesses, key, l, q))
+    }
     case 'media': {
       const list = filterStands(data.stands, q)
-      return wrap(catFilters(key, data, l, q, true) + `<p class="count" role="status">${t('found', l)}: ${list.length}</p><ul class="gallery-grid">${list.map((s) => `<li><a href="${esc(s.img)}" target="_blank" rel="noopener"><img src="${esc(s.img)}" alt="${esc(T(s, l))}" loading="lazy" width="900" height="1236"></a><a class="t" href="${U('/material/' + s.slug, l)}">${esc(T(s, l))}</a></li>`).join('')}</ul>`)
+      return wrap(catFilters(key, data, l, q, true) + `<p class="count" role="status">${t('found', l)}: ${list.length}</p><ul class="gallery-grid">${list.map((s) => `<li><a class="ph" href="${esc(s.img)}" data-lb data-lb-title="${esc(T(s, l))}" data-lb-href="${U('/material/' + s.slug, l)}" aria-label="${esc(T(s, l))}"><img src="${esc(s.img)}" alt="${esc(T(s, l))}" loading="lazy" width="900" height="1236"></a><a class="t" href="${U('/material/' + s.slug, l)}">${esc(T(s, l))}</a></li>`).join('')}</ul>`)
     }
     case 'geography': {
       const regs = ['dnr', 'lnr', 'crimea', 'zap', 'kherson', 'kharkiv', 'odesa']
@@ -521,12 +590,12 @@ function materialPage(s: SiteStand, html: { ru: string; en: string } | null, dat
       <aside class="quote-box"><p>«${esc(quote)}»</p><span class="hand-line"></span></aside>
     </section>
     <div class="gallery-head"><h2 class="sec-title">${ru ? 'Фотогалерея' : 'Photo gallery'}</h2><span class="more">1 / ${galNames.length} →</span></div>
-    <div class="gal">${galNames.map((n, i) => `<a href="${photo(n)}" target="_blank" rel="noopener" style="--img:url('${photo(n)}')" aria-label="${ru ? 'Фото' : 'Photo'} ${i + 1}"></a>`).join('')}</div>
+    <div class="gal">${galNames.map((n, i) => `<a href="${photo(n)}" data-lb data-lb-title="${esc(T(s, l))} — ${i + 1}/${galNames.length}" style="--img:url('${photo(n)}')" aria-label="${ru ? 'Фото' : 'Photo'} ${i + 1}"></a>`).join('')}</div>
     <section class="mat-low">
       <div><h2 class="sec-title">${ru ? 'Документы' : 'Documents'}</h2>
         <ul class="docs"><li><span class="pdf">PDF</span><a href="#" data-print>${ru ? 'Материал для печати' : 'Printable version'}: ${esc(T(s, l))}</a><span>PDF</span></li>
         <li><span class="pdf">JPG</span><a href="${esc(s.img)}" target="_blank" rel="noopener">${ru ? 'Плакат стенда' : 'Stand poster'}${s.n ? ` ${s.y === 2014 ? '20:14' : '20:22'} №${s.n}` : ''}</a><span>JPG</span></li></ul>
-        ${evs.length ? `<h2 class="sec-title" style="margin-top:22px">${ru ? 'На карте' : 'On the map'}</h2><ul class="chips">${evs.map((e) => `<li><a href="${U('/geography', l)}#e${e.id}">${esc(e.place)}, ${e.date.slice(0, 4)}</a></li>`).join('')}</ul>` : ''}</div>
+        ${evs.length ? `<h2 class="sec-title" style="margin-top:22px">${ru ? 'На карте' : 'On the map'}</h2><ul class="chips">${[...new Map(evs.map((e) => [e.place + e.date.slice(0, 4), e])).values()].map((e) => `<li><a href="${U('/geography', l)}#e${e.id}">${esc(e.place)}, ${e.date.slice(0, 4)}</a></li>`).join('')}</ul>` : ''}</div>
       <div><h2 class="sec-title">${ru ? 'Связанные события' : 'Related events'}</h2>
         <ul class="rel tl-mini">${related.map((e) => { const m = data.stands.find((x) => x.id === e.stand); return `<li><time datetime="${e.date}">${fmtNum(e.date)}</time><a href="${m ? U('/material/' + m.slug, l) : U('/geography', l) + '#e' + e.id}">${esc(ET(e, l))}</a></li>` }).join('')}</ul></div>
     </section>

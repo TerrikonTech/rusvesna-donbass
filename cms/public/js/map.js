@@ -91,7 +91,7 @@ export function createMap({ el, events, stands, lang, onEvent, onList, flat = fa
     const RF = ['dnr', 'lnr', 'zap', 'kherson', 'crimea', 'sev'];
     map.addLayer({ id: 'reg-fill', type: 'fill', source: 'regions', paint: {
       'fill-color': ['match', ['get', 'key'], RF, RED, '#8a8273'],
-      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7, ['case', ['boolean', ['feature-state', 'hover'], false], .22, ['match', ['get', 'key'], ['dnr', 'lnr'], .13, RF, .07, .03]], 10, .02] } }, before);
+      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7, ['case', ['boolean', ['feature-state', 'hover'], false], .22, ['case', ['in', ['get', 'key'], ['literal', ['dnr', 'lnr']]], .13, ['case', ['in', ['get', 'key'], ['literal', RF]], .07, .03]]], 10, .02] } }, before);
     map.addLayer({ id: 'reg-glow', type: 'line', source: 'regions', filter: ['in', ['get', 'key'], ['literal', RF]], paint: { 'line-color': RED, 'line-width': 8, 'line-blur': 8, 'line-opacity': ['match', ['get', 'key'], ['dnr', 'lnr'], .55, .25] } }, before);
     const core = ['in', ['get', 'key'], ['literal', RF]];
     map.addLayer({ id: 'reg-line', type: 'line', source: 'regions', filter: core, paint: { 'line-color': '#ffcb5c', 'line-width': 1.6 } }, before);
@@ -121,9 +121,19 @@ export function createMap({ el, events, stands, lang, onEvent, onList, flat = fa
     map.on('click', 'pt', e => onEvent(events[e.features[0].properties.id]));
     map.on('click', 'cl', async e => {
       const f = e.features[0], src = map.getSource('ev');
-      const z = await src.getClusterExpansionZoom(f.properties.cluster_id);
-      if (z > 10.5) { const leaves = await src.getClusterLeaves(f.properties.cluster_id, 50); onList(leaves.map(l => events[l.properties.id])); }
-      map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(z + .3, 12), pitch: 55, duration: 1100 });
+      // один клик по кластеру: сразу список событий и кадр со всеми его точками,
+      // без «щёлкай несколько раз, чтобы приблизилось»
+      const leaves = await src.getClusterLeaves(f.properties.cluster_id, 100);
+      const list = leaves.map(l => events[l.properties.id]).filter(Boolean);
+      if (list.length > 1) {
+        onList(list);
+        const b = new maplibregl.LngLatBounds();
+        list.forEach(ev => { const p = feats[ev.id]; if (p) b.extend(p.geometry.coordinates); });
+        if (!b.isEmpty()) map.fitBounds(b, { padding: flat ? 60 : { top: 120, bottom: 170, left: innerWidth > 760 ? 460 : 30, right: 60 }, maxZoom: 11.5, duration: 900 });
+        else map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(map.getZoom() + 2, 12), duration: 700 });
+      } else if (list.length === 1) {
+        onEvent(list[0]);
+      }
     });
     let hov = null;
     map.on('mousemove', 'reg-fill', e => { if (hov !== null) map.setFeatureState({ source: 'regions', id: hov }, { hover: false }); hov = e.features[0].id; map.setFeatureState({ source: 'regions', id: hov }, { hover: true }); });

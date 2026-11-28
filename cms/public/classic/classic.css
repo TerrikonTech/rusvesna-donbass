@@ -1,4 +1,4 @@
-﻿/* Версия сайта по ТЗ — вёрстка по макетам «Примерный внешний вид» из технического задания:
+/* Версия сайта по ТЗ — вёрстка по макетам «Примерный внешний вид» из технического задания:
    светлая «архивная бумага», чёрный и красный, узкий гротеск, рукописные акценты, коллажи с рваными краями. */
 :root{
   --paper:#e8e2d5; --paper2:#ddd5c5; --paper3:#f1ece2;
@@ -404,3 +404,105 @@ mark{background:var(--red);color:#fff;padding:.05em .35em}
   h1{color:#000}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* =====================================================================
+   ПРАВКИ ПО ОС ЗАКАЗЧИКА (27.11.2026)
+   1.1 — иерархия и акценты: заголовки отделены от контента, красный
+         работает как акцент, а не как фон; больше воздуха между блоками.
+   1.2 — появление блоков при прокрутке.
+   2   — сброс фильтров, нижняя навигация по годам, лайтбокс медиатеки.
+   ===================================================================== */
+
+/* --- заголовки и воздух ------------------------------------------------ */
+.sec-title{font-size:clamp(22px,2.3vw,30px);letter-spacing:.01em;align-items:baseline;padding-top:14px;border-top:1px solid var(--line);margin-bottom:22px}
+.sec-title::before{width:4px;height:1.15em}
+.home-low{gap:36px 44px;padding-top:38px}
+.about-strip{margin-top:34px}
+.tiles-row{gap:12px;padding-top:10px}
+.wrap>section+section,.main-col>section+section{margin-top:34px}
+
+/* --- красный перестаёт быть «фоном» ----------------------------------- */
+.stat b{color:var(--ink)}
+.tl .day{color:var(--ink)}
+.tl .day small{color:var(--gray)}
+.quote-box::before{color:var(--gray2)}
+.more{color:var(--ink);border-bottom:1px solid var(--red);padding-bottom:1px}
+.more:hover{color:var(--red);text-decoration:none}
+.sec-title::before{background:var(--red)}
+.tl::before{background:rgba(21,20,19,.25)}
+
+/* --- главная: сразу видно, что это 20:14 + 20:22 ---------------------- */
+.hero .eyebrow{display:flex;align-items:center;gap:9px;font:500 11px/1 var(--f-head);letter-spacing:.3em;text-transform:uppercase;color:var(--gray);margin-bottom:16px}
+.hero .eyebrow span{color:var(--ink);font-weight:700;font-size:14px;letter-spacing:.12em}
+.hero .eyebrow i{font-style:normal;color:var(--red);font-size:14px}
+.two-projects{max-width:var(--w);margin:0 auto;padding:14px var(--pad) 6px}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:1px solid var(--line)}
+.proj{background:var(--paper3);padding:clamp(18px,2.4vw,30px)}
+.proj .num{display:block;font:700 clamp(32px,4vw,52px)/1 var(--f-head);margin-bottom:12px;letter-spacing:.02em}
+.proj p{font-size:14.5px;color:var(--ink2);margin-bottom:16px;max-width:46ch}
+.proj.p22 .num{color:var(--red)}
+.proj .more{font-size:13px}
+
+
+/* --- появление блоков при прокрутке (1.2) ----------------------------- */
+html.js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.22,.7,.2,1),transform .75s cubic-bezier(.22,.7,.2,1)}
+html.js [data-reveal].in{opacity:1;transform:none}
+html.js .tl li{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+html.js .tl li.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.js [data-reveal],html.js .tl li{opacity:1;transform:none}}
+
+/* --- хронология: бесконечная прокрутка и нижняя навигация по годам ---- */
+.infinite-hint{font-size:12px;color:var(--gray);margin-top:4px}
+.loadmore{display:flex;justify-content:center;margin-top:24px}
+.chrono-bottom{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.chrono-bottom .cur{font:700 20px var(--f-head);text-transform:uppercase;letter-spacing:.08em;order:0}
+.chrono-bottom .btn{white-space:nowrap}
+
+/* --- фильтры: сброс --------------------------------------------------- */
+.filt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 4px}
+.reset{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--f-body);text-decoration:none;color:var(--red);border:1px solid rgba(168,24,29,.45);padding:5px 9px;white-space:nowrap}
+.reset:hover{background:var(--redbg)}
+.reset-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;font-size:12px;color:var(--gray)}
+
+/* --- свидетельства: год на карточке ---------------------------------- */
+.quote-box{padding-top:26px}
+.quote-box .year{position:absolute;right:16px;top:14px;font:700 13px var(--f-head);letter-spacing:.1em;color:var(--ink2)}
+
+/* --- медиатека: курсор-лупа ------------------------------------------ */
+.gallery-grid a.ph{display:block;cursor:zoom-in}
+.gal a{cursor:zoom-in}
+
+/* --- лайтбокс: полноэкранный просмотр без перехода на страницу ------- */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(12,11,10,.95);color:#f1ece2;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(12px,2.6vw,26px);gap:12px}
+.lb[hidden]{display:none}
+.lb-top{display:flex;justify-content:space-between;align-items:center;gap:16px;font:500 13px var(--f-body)}
+.lb-title{max-width:70ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-x{background:none;border:1px solid rgba(241,236,226,.45);color:#f1ece2;width:38px;height:38px;font-size:20px;line-height:1;cursor:pointer;flex:none}
+.lb-x:hover{background:rgba(241,236,226,.12)}
+.lb-fig{position:relative;display:grid;place-items:center;min-height:0}
+.lb-fig img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.lb-arrow{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;background:rgba(12,11,10,.6);border:1px solid rgba(241,236,226,.45);color:#f1ece2;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb-arrow:hover{background:var(--red);border-color:var(--red)}
+.lb-prev{left:0}
+.lb-next{right:0}
+.lb-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;font:500 12px var(--f-body);flex-wrap:wrap}
+.lb-foot a{color:#f1ece2;border-bottom:1px solid var(--red);text-decoration:none}
+.lb-count{letter-spacing:.14em;text-transform:uppercase}
+body.lb-open{overflow:hidden}
+
+@media (max-width:900px){
+  .proj-grid{grid-template-columns:1fr}
+  .two-projects{padding-top:4px}
+  .chrono-bottom{justify-content:space-between}
+  .chrono-bottom .cur{order:-1;flex-basis:100%;font-size:16px;margin-bottom:4px}
+  .lb-arrow{width:44px;height:44px;font-size:18px}
+  .lb-title{font-size:12px}
+}
+@media (max-width:560px){
+  .hero .eyebrow{letter-spacing:.18em;font-size:10px}
+  .sec-title{font-size:20px}
+  .chrono-bottom .btn{padding:11px 14px}
+}
+@media print{
+  .lb,.infinite-hint,.chrono-bottom,.reset-row,.filt-head .reset{display:none!important}
+}

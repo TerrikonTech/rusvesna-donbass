@@ -83,3 +83,123 @@ if ($('#map') && window.maplibregl) {
   const m = location.hash.match(/^#e(\d+)$/);
   if (m && events[+m[1]]) setTimeout(() => openEvent(events[+m[1]]), 600);
 }
+
+// ======================================================================
+// правки по ОС заказчика (27.11.2026)
+// ======================================================================
+document.documentElement.classList.add('js');
+
+// --- появление блоков при прокрутке -----------------------------------
+const revealEls = $$('[data-reveal], .tl li');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  const watch = (root = document) => $$('[data-reveal], .tl li', root).forEach(el => { if (!el.classList.contains('in')) io.observe(el); });
+  watch();
+  window.__rvWatchReveal = watch;
+} else {
+  revealEls.forEach(el => el.classList.add('in'));
+}
+
+// --- бесконечная прокрутка хронологии + кнопка как резервный вариант --
+const moreLink = $('[data-more]');
+if (moreLink) {
+  const list = $(moreLink.dataset.list || '.tl');
+  let nextUrl = moreLink.getAttribute('href');
+  let busy = false;
+  const load = async () => {
+    if (busy || !nextUrl || !list) return;
+    busy = true;
+    moreLink.setAttribute('aria-busy', 'true');
+    try {
+      const res = await fetch(nextUrl, { credentials: 'same-origin' });
+      if (!res.ok) throw new Error(res.status);
+      const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+      // сервер отдаёт всю ленту заново — дописываем только то, чего ещё нет
+      const known = list.children.length;
+      $$('.tl li', doc).forEach((li, i) => { if (i < known) return; li.classList.add('in'); list.appendChild(li); });
+      const nxt = $('[data-more]', doc);
+      if (nxt && nxt.getAttribute('href') !== nextUrl) {
+        nextUrl = nxt.getAttribute('href');
+        moreLink.setAttribute('href', nextUrl);
+        if (window.__rvWatchReveal) window.__rvWatchReveal();
+      } else {
+        nextUrl = null;
+        moreLink.closest('.loadmore')?.remove();
+        $('.infinite-hint')?.remove();
+      }
+    } catch (e) {
+      /* сеть подвела — оставляем кнопку, она работает как обычная ссылка */
+      moreLink.removeAttribute('aria-busy');
+    }
+    busy = false;
+  };
+  moreLink.addEventListener('click', e => { e.preventDefault(); load(); });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => { if (entries.some(en => en.isIntersecting)) load(); }, { rootMargin: '300px 0px' });
+    io.observe(moreLink.closest('.loadmore') || moreLink);
+  }
+}
+
+// --- лайтбокс: просмотр фото поверх страницы, без перехода ------------
+const lbLinks = $$('a[data-lb]');
+if (lbLinks.length) {
+  const lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.hidden = true;
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.innerHTML = `<div class="lb-top"><span class="lb-title"></span><button class="lb-x" type="button" aria-label="${ru ? 'Закрыть' : 'Close'}">×</button></div>
+    <figure class="lb-fig"><button class="lb-arrow lb-prev" type="button" aria-label="${ru ? 'Предыдущее фото' : 'Previous'}">‹</button><img alt=""><button class="lb-arrow lb-next" type="button" aria-label="${ru ? 'Следующее фото' : 'Next'}">›</button></figure>
+    <div class="lb-foot"><span class="lb-count"></span><span>${ru ? 'Стрелки ← → на клавиатуре, свайп на телефоне, Esc — закрыть' : 'Arrow keys, swipe on mobile, Esc to close'}</span><a class="lb-mat" href="#" hidden>${ru ? 'Открыть материал' : 'Open material'} →</a></div>`;
+  document.body.appendChild(lb);
+  const img = $('img', lb), title = $('.lb-title', lb), count = $('.lb-count', lb), matLink = $('.lb-mat', lb);
+  let idx = 0, scrollY = 0, lastFocus = null;
+  const show = i => {
+    idx = (i + lbLinks.length) % lbLinks.length;
+    const a = lbLinks[idx];
+    const src = a.getAttribute('href');
+    img.src = src;
+    img.alt = a.dataset.lbTitle || a.getAttribute('aria-label') || '';
+    title.textContent = a.dataset.lbTitle || '';
+    count.textContent = `${idx + 1} / ${lbLinks.length}`;
+    const href = a.dataset.lbHref;
+    matLink.hidden = !href;
+    if (href) matLink.href = href;
+  };
+  const open = i => {
+    lastFocus = document.activeElement;
+    scrollY = window.scrollY;
+    show(i);
+    lb.hidden = false;
+    document.body.classList.add('lb-open');
+    lb.style.top = `-${0}px`;
+    $('.lb-x', lb).focus();
+  };
+  const close = () => {
+    lb.hidden = true;
+    document.body.classList.remove('lb-open');
+    img.removeAttribute('src');
+    window.scrollTo(0, scrollY);
+    lastFocus?.focus?.();
+  };
+  lbLinks.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); open(i); }));
+  $('.lb-x', lb).addEventListener('click', close);
+  $('.lb-prev', lb).addEventListener('click', () => show(idx - 1));
+  $('.lb-next', lb).addEventListener('click', () => show(idx + 1));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-fig')) close(); });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') { show(idx + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { show(idx - 1); e.preventDefault(); }
+  });
+  // свайпы на телефоне
+  let tx = 0, ty = 0;
+  lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(idx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+}

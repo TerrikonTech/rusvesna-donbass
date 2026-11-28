@@ -45,7 +45,7 @@ export async function renderPage(url: URL, origin: string): Promise<{ status: nu
 
   let key = META[name] ? name : name === 'material' ? 'material' : 'notfound'
   let status = 200
-  let title = '', desc = '', image = '/assets/posters/p2014_1.jpg', body = '', current: unknown = null
+  let title = '', desc = '', image = '/assets/classic/flags-people.jpg', body = '', current: unknown = null
   const crumbs: [string, string?][] = []
 
   const mat = key === 'material' ? data.stands.find((s) => s.slug === arg) : undefined

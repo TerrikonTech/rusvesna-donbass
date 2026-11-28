@@ -7,13 +7,9 @@ type Loc = { ru?: string | null; en?: string | null } | string | null | undefine
 const ru = (v: Loc) => (typeof v === 'string' ? v : v?.ru || v?.en || '')
 const en = (v: Loc) => (typeof v === 'string' ? '' : v?.en || '')
 
-type MediaDoc = { filename?: string | null; url?: string | null; sizes?: Record<string, { url?: string | null }> } | null | undefined
-const img = (m: MediaDoc | number | string) => {
-  if (typeof m !== 'object' || !m) return ''
-  const filename = m.filename === 'p2014_1-1.jpg' ? 'p2014_1.jpg' : m.filename
-  if (filename && /^p20(?:14|22)_\d+(?:-\d+)?\.jpg$/.test(filename)) return `/assets/posters/${filename}`
-  return m.sizes?.card?.url || m.url || ''
-}
+type MediaDoc = { url?: string | null; sizes?: Record<string, { url?: string | null }> } | null | undefined
+const img = (m: MediaDoc | number | string) =>
+  typeof m === 'object' && m ? m.sizes?.card?.url || m.url || '' : ''
 
 export type SiteStand = {
   id: string; slug: string; y: number; n: number; t: string; tEn: string; type: string; date: string
@@ -26,7 +22,7 @@ export type SiteEvent = {
 export type SiteData = {
   stands: SiteStand[]
   events: SiteEvent[]
-  testimonies: { who: string; where: string; q: string; qEn: string; slug: string }[]
+  testimonies: { who: string; where: string; q: string; qEn: string; slug: string; date: string }[]
   settings: { operatorName: string; operatorAddress: string; operatorEmail: string; retention: string; policyDate: string }
 }
 
@@ -58,7 +54,7 @@ export const getSiteData = () =>
         place: ru(m.place),
         text: ru(m.excerpt),
         textEn: en(m.excerpt),
-        img: img(m.poster) || '/assets/posters/p2014_1.jpg',
+        img: img(m.poster) || '/assets/classic/flags-people.jpg',
         idx: i,
       }
     })
@@ -77,7 +73,7 @@ export const getSiteData = () =>
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       .filter((m: any) => m.type === 'witness' && ru(m.witness?.quote))
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      .map((m: any) => ({ who: [m.witness?.author, ru(m.witness?.role)].filter(Boolean).join(', '), where: ru(m.place), q: ru(m.witness.quote), qEn: en(m.witness.quote), slug: m.slug }))
+      .map((m: any) => ({ who: [m.witness?.author, ru(m.witness?.role)].filter(Boolean).join(', '), where: ru(m.place), q: ru(m.witness.quote), qEn: en(m.witness.quote), slug: m.slug, date: String(m.date).slice(0, 10) }))
 
     return {
       stands,
